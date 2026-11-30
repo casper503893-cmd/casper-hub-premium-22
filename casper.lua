@@ -165,7 +165,7 @@ local Config = {
     RaidJoinDelay = 10, AutoCreateRaid = false, AutoStartRaid = false,
     AutoSkipCutscene = false, AutoOpenChestFree = false, AutoOpenChestPremium = false,
     AutoFinishChest = false, AutoCannon = false,
-    UITheme = "Dark", UIAccess = "Purpura", UINotify = true,
+    UITheme = "Doir", UIAccess = "Doir", UINotify = true,
     Keybind = "RightShift", Favorites = {},
     CursorEnabled = false, CursorShape = "Punto", CursorColor = "#8A5CFF", CursorSize = 14, CursorOpacity = 20,
     AvatarVisible = true, AvatarTintColor = "#8A5CFF", AvatarTintStrength = 0, AvatarRingColor = "#8A5CFF",
@@ -194,7 +194,7 @@ local UIPosition = nil
 local THEME = {
     bg = Color3.fromRGB(8, 8, 12), panel = Color3.fromRGB(16, 16, 24),
     item = Color3.fromRGB(24, 24, 36), text = Color3.fromRGB(255, 255, 255),
-    subtext = Color3.fromRGB(130, 140, 170), accent = Color3.fromRGB(138, 92, 255),
+    subtext = Color3.fromRGB(130, 140, 170), accent = Color3.fromRGB(4, 0, 255),
 }
 
 local WIN_MIN_W, WIN_MIN_H, WIN_MAX_W, WIN_MAX_H = 660, 440, 1180, 860
@@ -564,12 +564,14 @@ local function buildLoader()
     local card = new("Frame", { Size = UDim2.fromOffset(352, 190), Position = UDim2.new(0.5, -176, 0.5, -95), BackgroundColor3 = Color3.fromRGB(15, 15, 24), BorderSizePixel = 0, BackgroundTransparency = 1, ZIndex = 3, Parent = gui }, { corner(18) })
     new("UIStroke", { Color = accent, Thickness = 1.4, Transparency = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Parent = card })
 
-    local logo = new("Frame", { Size = UDim2.fromOffset(42, 42), Position = UDim2.new(0.5, -21, 0, 22), BackgroundColor3 = Color3.fromRGB(24, 24, 36), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 4, Parent = card }, { corner(21) })
+    local logo = new("Frame", { Size = UDim2.fromOffset(42, 42), Position = UDim2.new(0.5, -21, 0, 22), BackgroundColor3 = accent, BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 4, Parent = card }, { corner(13) })
+    new("UIGradient", { Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(210, 200, 255)), Rotation = 135, Parent = logo })
     new("UIStroke", { Color = accent, Thickness = 2, Transparency = 1, Parent = logo })
-    local monogram = new("TextLabel", { Text = "C", Font = Enum.Font.GothamBlack, TextSize = 19, TextColor3 = Color3.new(1, 1, 1), TextTransparency = 1, BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 5, Parent = logo })
+    local monogram = new("TextLabel", { Text = "C", Font = Enum.Font.GothamBlack, TextSize = 19, TextColor3 = Color3.fromRGB(12, 10, 20), TextTransparency = 1, BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 5, Parent = logo })
 
     local title = new("TextLabel", { Text = "CASPER HUB", Font = Enum.Font.GothamBlack, TextSize = 17, TextColor3 = Color3.fromRGB(245, 247, 255), TextTransparency = 1, BackgroundTransparency = 1, Position = UDim2.new(0, 0, 0, 74), Size = UDim2.new(1, 0, 0, 20), ZIndex = 4, Parent = card })
-    local sub = new("TextLabel", { Text = "PREMIUM · v15.11", Font = Enum.Font.GothamBold, TextSize = 9, TextColor3 = accent, TextTransparency = 1, BackgroundTransparency = 1, Position = UDim2.new(0, 0, 0, 93), Size = UDim2.new(1, 0, 0, 13), ZIndex = 4, Parent = card })
+    new("UIGradient", { Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), accent), Rotation = 90, Parent = title })
+    local sub = new("TextLabel", { Text = "H U B   P R E M I U M", Font = Enum.Font.GothamBold, TextSize = 9, TextColor3 = accent, TextTransparency = 1, BackgroundTransparency = 1, Position = UDim2.new(0, 0, 0, 93), Size = UDim2.new(1, 0, 0, 13), ZIndex = 4, Parent = card })
 
     local stepLabel = new("TextLabel", { Text = "Iniciando", Font = Enum.Font.GothamMedium, TextSize = 11, TextColor3 = Color3.fromRGB(150, 158, 184), TextTransparency = 1, TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1, Position = UDim2.fromOffset(22, 122), Size = UDim2.new(1, -100, 0, 14), TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 4, Parent = card })
     local percentLabel = new("TextLabel", { Text = "0%", Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = accent, TextTransparency = 1, TextXAlignment = Enum.TextXAlignment.Right, BackgroundTransparency = 1, Position = UDim2.new(1, -70, 0, 122), Size = UDim2.fromOffset(48, 14), ZIndex = 4, Parent = card })
@@ -629,12 +631,12 @@ if not isKeyVerified then
     local keyGui = new("ScreenGui", { Name = "KeySystem", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 1000, Parent = playerGui })
     local kf = new("Frame", { Size = UDim2.fromOffset(340, 268), Position = UDim2.new(0.5, -170, 0.5, -134), BackgroundColor3 = THEME.bg, BorderSizePixel = 0, Parent = keyGui }, { corner(18), new("UIStroke", { Color = THEME.accent, Thickness = 1.5, Transparency = 0.3 }) })
     new("TextLabel", { Text = "CASPER HUB", Font = Enum.Font.GothamBlack, TextSize = 25, TextColor3 = THEME.text, BackgroundTransparency = 1, Position = UDim2.new(0, 0, 0, 30), Size = UDim2.new(1, 0, 0, 34), Parent = kf })
-    new("TextLabel", { Text = "PREMIUM · v15.11", Font = Enum.Font.GothamBlack, TextSize = 11, TextColor3 = THEME.accent, BackgroundTransparency = 1, Position = UDim2.new(0, 0, 0, 64), Size = UDim2.new(1, 0, 0, 16), Parent = kf })
+    new("TextLabel", { Text = "H U B   P R E M I U M", Font = Enum.Font.GothamBlack, TextSize = 10, TextColor3 = THEME.accent, BackgroundTransparency = 1, Position = UDim2.new(0, 0, 0, 64), Size = UDim2.new(1, 0, 0, 16), Parent = kf })
     new("TextLabel", { Text = "Introduce tu key de acceso", Font = Enum.Font.GothamMedium, TextSize = 12, TextColor3 = THEME.subtext, BackgroundTransparency = 1, Position = UDim2.new(0, 0, 0, 92), Size = UDim2.new(1, 0, 0, 18), Parent = kf })
     local tb = new("TextBox", { Text = "", PlaceholderText = "CASPER-XXXX", Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = THEME.text, BackgroundColor3 = THEME.item, BorderSizePixel = 0, Position = UDim2.fromOffset(24, 124), Size = UDim2.new(1, -48, 0, 42), Parent = kf, ClearTextOnFocus = false }, { corner(10), new("UIStroke", { Color = Color3.fromRGB(50, 50, 70), Thickness = 1, Transparency = 0.3 }) })
     local sl = new("TextLabel", { Text = "", Font = Enum.Font.GothamMedium, TextSize = 12, TextColor3 = Color3.fromRGB(255, 90, 90), BackgroundTransparency = 1, Position = UDim2.fromOffset(24, 174), Size = UDim2.new(1, -48, 0, 20), Parent = kf })
     local btn = new("TextButton", { Text = "VERIFICAR", Font = Enum.Font.GothamBlack, TextSize = 13, TextColor3 = Color3.new(1, 1, 1), BackgroundColor3 = THEME.accent, BorderSizePixel = 0, Position = UDim2.fromOffset(24, 204), Size = UDim2.new(1, -48, 0, 42), AutoButtonColor = false, Parent = kf }, { corner(10) })
-    btn.MouseEnter:Connect(function() tween(btn, 0.15, { BackgroundColor3 = Color3.fromRGB(160, 110, 255) }) end)
+    btn.MouseEnter:Connect(function() tween(btn, 0.15, { BackgroundColor3 = Color3.fromRGB(60, 60, 255) }) end)
     btn.MouseLeave:Connect(function() tween(btn, 0.15, { BackgroundColor3 = THEME.accent }) end)
 
     local function tryVerify()
@@ -658,7 +660,59 @@ end
 -- 1) TOKENS, HELPERS DE UI, ICONOS, TOOLTIP, CURSOR
 -- ============================================================
 local function buildTokens(S)
+    -- Paletas portadas del tema de NextUI. bg1 = ventana, bg0 = lateral,
+    -- bg2 = panel, card = tarjeta, cardHi = hover, stroke = borde,
+    -- strokeHi = borde de hover, mute/track = apagado.
     local THEMES = {
+        Doir = {
+            bg0 = Color3.fromRGB(5, 4, 5), bg1 = Color3.fromRGB(10, 8, 9), bg2 = Color3.fromRGB(8, 6, 7),
+            card = Color3.fromRGB(14, 10, 12), cardHi = Color3.fromRGB(23, 17, 20),
+            stroke = Color3.fromRGB(44, 32, 38), strokeHi = Color3.fromRGB(104, 97, 101),
+            text = Color3.fromRGB(250, 240, 245), sub = Color3.fromRGB(150, 125, 136), mute = Color3.fromRGB(44, 32, 38),
+            track = Color3.fromRGB(44, 32, 38), ok = Color3.fromRGB(60, 220, 140), bad = Color3.fromRGB(240, 70, 100), warn = Color3.fromRGB(255, 190, 60),
+        },
+        Fenix = {
+            bg0 = Color3.fromRGB(10, 11, 13), bg1 = Color3.fromRGB(17, 18, 22), bg2 = Color3.fromRGB(21, 22, 27),
+            card = Color3.fromRGB(25, 27, 33), cardHi = Color3.fromRGB(34, 37, 45),
+            stroke = Color3.fromRGB(58, 61, 70), strokeHi = Color3.fromRGB(102, 105, 114),
+            text = Color3.fromRGB(228, 232, 247), sub = Color3.fromRGB(149, 155, 180), mute = Color3.fromRGB(58, 61, 70),
+            track = Color3.fromRGB(58, 61, 70), ok = Color3.fromRGB(60, 220, 140), bad = Color3.fromRGB(240, 70, 100), warn = Color3.fromRGB(255, 190, 60),
+        },
+        Nocturno = {
+            bg0 = Color3.fromRGB(12, 17, 24), bg1 = Color3.fromRGB(16, 24, 33), bg2 = Color3.fromRGB(20, 30, 42),
+            card = Color3.fromRGB(25, 37, 51), cardHi = Color3.fromRGB(33, 48, 66),
+            stroke = Color3.fromRGB(50, 70, 93), strokeHi = Color3.fromRGB(106, 115, 126),
+            text = Color3.fromRGB(237, 242, 248), sub = Color3.fromRGB(136, 155, 178), mute = Color3.fromRGB(50, 70, 93),
+            track = Color3.fromRGB(50, 70, 93), ok = Color3.fromRGB(60, 220, 140), bad = Color3.fromRGB(240, 70, 100), warn = Color3.fromRGB(255, 190, 60),
+        },
+        Solar = {
+            bg0 = Color3.fromRGB(236, 232, 236), bg1 = Color3.fromRGB(245, 243, 245), bg2 = Color3.fromRGB(248, 247, 248),
+            card = Color3.fromRGB(252, 252, 252), cardHi = Color3.fromRGB(240, 236, 240),
+            stroke = Color3.fromRGB(206, 198, 206), strokeHi = Color3.fromRGB(176, 176, 176),
+            text = Color3.fromRGB(0, 0, 0), sub = Color3.fromRGB(122, 104, 121), mute = Color3.fromRGB(206, 198, 206),
+            track = Color3.fromRGB(206, 198, 206), ok = Color3.fromRGB(30, 180, 110), bad = Color3.fromRGB(220, 50, 80), warn = Color3.fromRGB(230, 150, 20),
+        },
+        Gecko = {
+            bg0 = Color3.fromRGB(19, 21, 21), bg1 = Color3.fromRGB(25, 27, 28), bg2 = Color3.fromRGB(30, 32, 33),
+            card = Color3.fromRGB(36, 39, 40), cardHi = Color3.fromRGB(48, 52, 53),
+            stroke = Color3.fromRGB(70, 72, 73), strokeHi = Color3.fromRGB(115, 118, 119),
+            text = Color3.fromRGB(245, 246, 247), sub = Color3.fromRGB(139, 170, 179), mute = Color3.fromRGB(70, 72, 73),
+            track = Color3.fromRGB(70, 72, 73), ok = Color3.fromRGB(60, 220, 140), bad = Color3.fromRGB(240, 70, 100), warn = Color3.fromRGB(255, 190, 60),
+        },
+        Medianoche = {
+            bg0 = Color3.fromRGB(6, 5, 7), bg1 = Color3.fromRGB(13, 11, 15), bg2 = Color3.fromRGB(18, 15, 20),
+            card = Color3.fromRGB(25, 21, 29), cardHi = Color3.fromRGB(36, 30, 41),
+            stroke = Color3.fromRGB(61, 54, 68), strokeHi = Color3.fromRGB(108, 103, 112),
+            text = Color3.fromRGB(243, 238, 248), sub = Color3.fromRGB(158, 140, 172), mute = Color3.fromRGB(61, 54, 68),
+            track = Color3.fromRGB(61, 54, 68), ok = Color3.fromRGB(60, 220, 140), bad = Color3.fromRGB(240, 70, 100), warn = Color3.fromRGB(255, 190, 60),
+        },
+        Oro = {
+            bg0 = Color3.fromRGB(8, 8, 10), bg1 = Color3.fromRGB(12, 12, 14), bg2 = Color3.fromRGB(15, 15, 18),
+            card = Color3.fromRGB(20, 20, 24), cardHi = Color3.fromRGB(28, 28, 33),
+            stroke = Color3.fromRGB(48, 48, 58), strokeHi = Color3.fromRGB(109, 109, 112),
+            text = Color3.fromRGB(255, 255, 255), sub = Color3.fromRGB(130, 132, 144), mute = Color3.fromRGB(48, 48, 58),
+            track = Color3.fromRGB(48, 48, 58), ok = Color3.fromRGB(60, 220, 140), bad = Color3.fromRGB(240, 70, 100), warn = Color3.fromRGB(255, 190, 60),
+        },
         Dark = {
             bg0 = Color3.fromRGB(6, 6, 10), bg1 = Color3.fromRGB(11, 11, 18), bg2 = Color3.fromRGB(16, 16, 26),
             card = Color3.fromRGB(21, 21, 33), cardHi = Color3.fromRGB(28, 28, 44),
@@ -677,13 +731,19 @@ local function buildTokens(S)
     S.ACCENTS = {
         Purpura = Color3.fromRGB(138, 92, 255), Cian = Color3.fromRGB(0, 200, 240), Verde = Color3.fromRGB(40, 220, 130),
         Rojo = Color3.fromRGB(240, 70, 100), Naranja = Color3.fromRGB(255, 150, 50), Rosa = Color3.fromRGB(255, 70, 180),
+        Fenix = Color3.fromRGB(241, 137, 101), Nocturno = Color3.fromRGB(230, 88, 162), Solar = Color3.fromRGB(214, 135, 0),
+        Gecko = Color3.fromRGB(203, 244, 85), Medianoche = Color3.fromRGB(156, 100, 232), Oro = Color3.fromRGB(136, 110, 68),
+        Doir = Color3.fromRGB(4, 0, 255),
     }
-    S.ACCENT_NAMES = { "Purpura", "Cian", "Verde", "Rojo", "Naranja", "Rosa" }
+    S.ACCENT_NAMES = { "Purpura", "Cian", "Verde", "Rojo", "Naranja", "Rosa", "Fenix", "Nocturno", "Solar", "Gecko", "Medianoche", "Oro", "Doir" }
+    -- cada tema lleva su acento: el dropdown de tema lo aplica solo
+    S.THEME_NAMES = { "Doir", "Fenix", "Nocturno", "Solar", "Gecko", "Medianoche", "Oro", "Dark", "Light" }
+    S.THEME_ACCENT = { Fenix = "Fenix", Nocturno = "Nocturno", Solar = "Solar", Gecko = "Gecko", Medianoche = "Medianoche", Oro = "Oro", Doir = "Doir" }
     S.V = {}
-    local t = THEMES[Config.UITheme] or THEMES.Dark
+    local t = THEMES[Config.UITheme] or THEMES.Doir
     for k, v in pairs(t) do S.V[k] = v end
     S.V.reduced = Config.UIReducedMotion == true
-    THEME.accent = S.ACCENTS[Config.UIAccess] or S.ACCENTS.Purpura
+    THEME.accent = S.ACCENTS[Config.UIAccess] or S.ACCENTS.Doir
 
     S.TYPO = {
         h1 = { font = Enum.Font.GothamBlack, size = 19 },
@@ -742,7 +802,7 @@ local function buildTokens(S)
         table.insert(S.accentObjects, { inst, prop }); inst[prop] = THEME.accent
     end
     H.setAccent = function(name)
-        local c = S.ACCENTS[name] or S.ACCENTS.Purpura
+        local c = S.ACCENTS[name] or S.ACCENTS.Doir
         THEME.accent = c
         for _, p in ipairs(S.accentObjects) do
             if p[1] and p[1].Parent then
@@ -928,7 +988,7 @@ local function buildShell(S)
         new("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(1, 1) }), Rotation = 45, Parent = o })
     end
     orb(-110, -110, 300, THEME.accent, 0.94)
-    orb(700, 430, 240, Color3.fromRGB(70, 34, 160), 0.95)
+    orb(700, 430, 240, THEME.accent, 0.95)
 
     local header = new("Frame", { Size = UDim2.new(1, 0, 0, 66), BackgroundColor3 = V.bg2, BackgroundTransparency = 0.12, BorderSizePixel = 0, ZIndex = 6, Parent = window }, { corner(18) })
     new("Frame", { Size = UDim2.new(1, 0, 0, 20), Position = UDim2.new(0, 0, 1, -20), BackgroundColor3 = V.bg2, BackgroundTransparency = 0.12, BorderSizePixel = 0, ZIndex = 6, Parent = header })
@@ -936,20 +996,24 @@ local function buildShell(S)
     H.stroke(header, V.strokeHi, 1, 0.5)
     local accLine = new("Frame", { Size = UDim2.new(0, 110, 0, 2), Position = UDim2.new(0, 26, 1, -2), BackgroundColor3 = THEME.accent, BorderSizePixel = 0, ZIndex = 7, Parent = header }, { corner(1) }); H.bindAccent(accLine, "BackgroundColor3")
 
-    local logoHolder = new("Frame", { Size = UDim2.fromOffset(38, 38), Position = UDim2.fromOffset(24, 14), BackgroundColor3 = V.card, BorderSizePixel = 0, ZIndex = 8, Parent = header }, { corner(19) })
-    H.stroke(logoHolder, THEME.accent, 2, 0); H.bindAccent(logoHolder:FindFirstChildOfClass("UIStroke"), "Color")
-    new("TextLabel", { Text = "C", Font = Enum.Font.GothamBlack, TextSize = 18, TextColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 9, Parent = logoHolder })
+    -- Marca limpia: fuera el watermark (chip de versión y subtítulo apilado).
+    -- Logo con degradado, CASPER en degradado y HUB PREMIUM espaciado en acento.
+    local logoHolder = new("Frame", { Size = UDim2.fromOffset(40, 40), Position = UDim2.fromOffset(22, 13), BackgroundColor3 = THEME.accent, BorderSizePixel = 0, ZIndex = 8, Parent = header }, { corner(12) })
+    new("UIGradient", { Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(210, 200, 255)), Rotation = 135, Parent = logoHolder })
+    H.bindAccent(logoHolder, "BackgroundColor3")
+    local logoGlow = H.stroke(logoHolder, THEME.accent, 1.5, 0.4)
+    H.bindAccent(logoGlow, "Color")
+    H.label(logoHolder, "h1", "C", { Size = UDim2.fromScale(1, 1), TextXAlignment = Enum.TextXAlignment.Center, TextYAlignment = Enum.TextYAlignment.Center, TextColor3 = Color3.fromRGB(14, 12, 22), ZIndex = 9 })
 
-    local titleMain = new("TextLabel", { Text = "CASPER", Font = S.TYPO.h1.font, TextSize = 17, TextColor3 = V.text, TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1, Position = UDim2.fromOffset(74, 12), Size = UDim2.fromOffset(200, 20), ZIndex = 8, Parent = header })
-    new("UIGradient", { Color = ColorSequence.new(V.text, Color3.fromRGB(200, 210, 240)), Parent = titleMain })
-    H.label(header, "micro", "PREMIUM CONTROL", { Position = UDim2.fromOffset(74, 31), Size = UDim2.fromOffset(160, 13), TextColor3 = V.sub, ZIndex = 8 })
+    local brandTitle = new("TextLabel", { Text = "CASPER", Font = Enum.Font.GothamBlack, TextSize = 20, TextColor3 = Color3.new(1, 1, 1), TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1, Position = UDim2.fromOffset(72, 8), Size = UDim2.fromOffset(240, 24), ZIndex = 8, Parent = header })
+    new("UIGradient", { Color = ColorSequence.new(V.text, THEME.accent), Rotation = 90, Parent = brandTitle })
 
-    ui.chipHolder = new("Frame", { Size = UDim2.fromOffset(104, 20), Position = UDim2.fromOffset(74, 44), BackgroundColor3 = V.cardHi, BorderSizePixel = 0, ZIndex = 8, Parent = header }, { corner(10) })
-    ui.chipDot = new("Frame", { Size = UDim2.fromOffset(6, 6), Position = UDim2.fromOffset(8, 7), BackgroundColor3 = V.mute, BorderSizePixel = 0, ZIndex = 9, Parent = ui.chipHolder }, { corner(3) })
-    ui.chipText = H.label(ui.chipHolder, "micro", "—", { Position = UDim2.fromOffset(19, 0), Size = UDim2.fromOffset(80, 20), TextColor3 = V.sub, ZIndex = 9 })
+    local brandSub = H.label(header, "micro", "H U B   P R E M I U M", { Position = UDim2.fromOffset(73, 31), Size = UDim2.fromOffset(200, 12), TextColor3 = THEME.accent, ZIndex = 8 })
+    H.bindAccent(brandSub, "TextColor3")
 
-    local verBadge = new("Frame", { Size = UDim2.fromOffset(46, 18), Position = UDim2.fromOffset(186, 45), BackgroundColor3 = THEME.accent, BackgroundTransparency = 0.8, BorderSizePixel = 0, ZIndex = 8, Parent = header }, { corner(9) }); H.bindAccent(verBadge, "BackgroundColor3")
-    H.label(verBadge, "micro", "v15.11", { Size = UDim2.fromScale(1, 1), TextXAlignment = Enum.TextXAlignment.Center, TextColor3 = Color3.new(1, 1, 1), ZIndex = 9 })
+    ui.chipHolder = new("Frame", { Size = UDim2.fromOffset(104, 18), Position = UDim2.fromOffset(73, 45), BackgroundColor3 = V.cardHi, BorderSizePixel = 0, ZIndex = 8, Parent = header }, { corner(9) })
+    ui.chipDot = new("Frame", { Size = UDim2.fromOffset(6, 6), Position = UDim2.fromOffset(8, 6), BackgroundColor3 = V.mute, BorderSizePixel = 0, ZIndex = 9, Parent = ui.chipHolder }, { corner(3) })
+    ui.chipText = H.label(ui.chipHolder, "micro", "—", { Position = UDim2.fromOffset(19, 0), Size = UDim2.fromOffset(80, 18), TextColor3 = V.sub, ZIndex = 9 })
 
     local profile = new("Frame", { Size = UDim2.fromOffset(184, 40), Position = UDim2.new(1, -318, 0.5, -20), BackgroundColor3 = V.card, BackgroundTransparency = 0.45, BorderSizePixel = 0, ZIndex = 8, Parent = header }, { corner(20) })
     H.stroke(profile, V.strokeHi, 1, 0.5)
@@ -4548,8 +4612,14 @@ local function buildTabs(S)
 
     S.addTab("Visual", "Sistema", "visual", "Tema, cursor y figura", function(api)
         api.Section("Tema")
-        api.Dropdown("Modo de color", { "Dark", "Light" }, "UITheme", function(option)
-            S.notify("Tema", "Modo " .. option .. " (reconstruyendo)", 2)
+        api.Dropdown("Tema", S.THEME_NAMES, "UITheme", function(option)
+            local accentName = S.THEME_ACCENT[option]
+            if accentName then
+                Config.UIAccess = accentName
+                EventBus:Emit("ConfigChanged", "UIAccess", accentName)
+                H.setAccent(accentName)
+            end
+            S.notify("Tema", option .. " (reconstruyendo)", 2)
             task.delay(0.2, function() S.rebuild() end)
         end)
         api.Dropdown("Acento", S.ACCENT_NAMES, "UIAccess", function(option)
@@ -5128,7 +5198,7 @@ local function boot(S)
     if startTab then S.selectTab(startTab) end
     if S.syncMobile then S.syncMobile() end
 
-    S.notify("CASPER HUB PREMIUM v15.11", isMobile and "Interfaz lista · botón flotante para abrir" or ("Interfaz lista · " .. Config.Keybind), 4)
+    S.notify("CASPER HUB PREMIUM", isMobile and "Interfaz lista · botón flotante para abrir" or ("Interfaz lista · " .. Config.Keybind), 4)
     print("[CASPER HUB PREMIUM v15.11] Cargado con éxito.")
 end
 
